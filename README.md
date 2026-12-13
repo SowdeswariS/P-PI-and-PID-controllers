@@ -52,51 +52,87 @@ The addition of an integral term to the controller ( ) tends to help reduce stea
 	Determine the steady state error and analyse the controllers.
 ## Program: 
 ### Without Controller (Open loop System)
-
-
+```
+num=[1];
+den=[1 10 20];
+sys=tf(num,den)
+step(sys)
+```
 ### With P-Controller
-
+```
+num=[1];
+den=[1 10 20];
+sys=tf(num,den)
+Kp=300;
+C=pid(Kp);
+T=feedback(C*sys,1);
+step(T)
+```
 ### With PI Controller
-
+```
+num=[1];
+den=[1 10 20];
+sys=tf(num,den)
+Kp=30;
+Ki=70;
+C=pid(Kp,Ki);
+T=feedback(C*sys,1);
+step(T)
+```
 ### With PID Controller
-
+```
+num=[1];
+den=[1 10 20];
+sys=tf(num,den)
+Kp=350;
+Ki=300;
+Kd=50;
+C=pid(Kp,Ki,Kd);
+T=feedback(C*sys,1);
+step(T)
+```
 ## Output: 
 ### Without Controller (Open loop System)
 
+<img width="1781" height="977" alt="excs3pic1" src="https://github.com/user-attachments/assets/ed35a79b-bcfe-486b-afe6-b1f33d5d106a" />
 
 ### With P-Controller
 
+<img width="1834" height="998" alt="excs3pic2" src="https://github.com/user-attachments/assets/c9d93d57-3450-4dd6-b58d-3b32fe2dacd6" />
+
 ### With PI Controller
+
+<img width="1688" height="976" alt="excs3pic3" src="https://github.com/user-attachments/assets/9c82a3dc-c301-4efb-9777-3b219882e2db" />
 
 ### With PID Controller
 
+<img width="1733" height="1005" alt="excs3pic4" src="https://github.com/user-attachments/assets/18cd62f6-12f5-4f67-9f47-df86ad638b2f" />
 
 ## Result:
 Thus the P, PI and PID controllers for the given system was analysed and the following conclusions were arrived using MATLAB. <br>
 ### With-out controller 
-Delay time =         <br>
-Rise time =             <br>
-Peak time =           <br>
-Settling time =            <br>
-Steady State Error =        <br>
+Delay time =  0.4s       <br>
+Rise time =  1.1s           <br>
+Peak time =   2.62s        <br>
+Settling time =  2.6s        <br>
+Steady State Error =  0.9501     <br>
 ### With P Controller 
-Delay time =         <br>
-Rise time =             <br>
-Peak time =           <br>
-Settling time =            <br>
-Steady State Error =        <br>
+Rise time =  0.01s           <br>
+Peak time =  0.13s         <br>
+Settling time =  0.17s          <br>
+Steady State Error = 0.061       <br>
 ### With PI Controller 
-Delay time =         <br>
-Rise time =             <br>
-Peak time =           <br>
-Settling time =            <br>
-Steady State Error =        <br>
+Delay time =  0.38s       <br>
+Rise time =   0.56s          <br>
+Peak time =   0.95s        <br>
+Settling time =  1.3s        <br>
+Steady State Error =   0     <br>
 ### With PID Controller 
-Delay time =         <br>
-Rise time =             <br>
-Peak time =           <br>
-Settling time =            <br>
-Steady State Error =        <br>
+Delay time =  0.04s       <br>
+Rise time =   0.09s          <br>
+Peak time =   0.09s        <br>
+Settling time =  0.5s          <br>
+Steady State Error = 0.008       <br>
 
 
 
